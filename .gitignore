@@ -8,5 +8,6 @@ projects/*/renders/*.mp4
 projects/*/output/*.mp4
 projects/*/output/concat_list.txt
 *.log
+*.lnk
 .DS_Store
 Thumbs.db

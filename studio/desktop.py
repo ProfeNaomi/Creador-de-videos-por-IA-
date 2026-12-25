@@ -25,6 +25,9 @@ def _run_server(port: int) -> None:
 
 
 def main() -> None:
+    from engine.paths import CACHE_DIR, ensure_base_dirs
+
+    ensure_base_dirs()
     port = _find_free_port(8765)
     url = f"http://127.0.0.1:{port}"
     server_thread = threading.Thread(target=_run_server, args=(port,), daemon=True)
@@ -43,8 +46,8 @@ def main() -> None:
             background_color="#11091f",
         )
         webview.start()
-    except Exception:
-        print(f"Estudio disponible en {url}")
+    except Exception as exc:
+        (CACHE_DIR / "desktop.log").write_text(f"Fallback a navegador por: {exc}\n", encoding="utf-8")
         webbrowser.open(url)
         try:
             while True:
