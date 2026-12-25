@@ -1,0 +1,485 @@
+{
+  "duration": 32.448,
+  "voice_id": "es-CL-CatalinaNeural",
+  "provider": "edge_tts",
+  "text": "Imagina poder contar una idea matemática como si fuera una película. Empezamos desde una pregunta simple, acompañados por un horizonte en capas y partículas vivas. Hacemos acercamiento hacia el interior de un átomo, donde cada órbita sigue un ritmo perfecto. Luego, el espacio entero se transforma en un campo de puntos que ondula como el universo de QuantumFracture. Y al final, las formas, las esferas y las ecuaciones se unen en pantalla para que cualquier idea de tu cabeza cobre vida.",
+  "words": [
+    {
+      "text": "Imagina",
+      "start": 0.102,
+      "end": 0.61
+    },
+    {
+      "text": "poder",
+      "start": 0.688,
+      "end": 0.935
+    },
+    {
+      "text": "contar",
+      "start": 1.001,
+      "end": 1.352
+    },
+    {
+      "text": "una",
+      "start": 1.352,
+      "end": 1.508
+    },
+    {
+      "text": "idea",
+      "start": 1.573,
+      "end": 1.847
+    },
+    {
+      "text": "matemática",
+      "start": 1.873,
+      "end": 2.537
+    },
+    {
+      "text": "como",
+      "start": 2.602,
+      "end": 2.81
+    },
+    {
+      "text": "si",
+      "start": 2.823,
+      "end": 2.941
+    },
+    {
+      "text": "fuera",
+      "start": 2.98,
+      "end": 3.253
+    },
+    {
+      "text": "una",
+      "start": 3.292,
+      "end": 3.488
+    },
+    {
+      "text": "película",
+      "start": 3.566,
+      "end": 4.126
+    },
+    {
+      "text": "Empezamos",
+      "start": 5.052,
+      "end": 5.612
+    },
+    {
+      "text": "desde",
+      "start": 5.612,
+      "end": 5.833
+    },
+    {
+      "text": "una",
+      "start": 5.885,
+      "end": 6.055
+    },
+    {
+      "text": "pregunta",
+      "start": 6.133,
+      "end": 6.523
+    },
+    {
+      "text": "simple",
+      "start": 6.55,
+      "end": 6.94
+    },
+    {
+      "text": "acompañados",
+      "start": 7.253,
+      "end": 7.956
+    },
+    {
+      "text": "por",
+      "start": 8.034,
+      "end": 8.138
+    },
+    {
+      "text": "un",
+      "start": 8.138,
+      "end": 8.242
+    },
+    {
+      "text": "horizonte",
+      "start": 8.255,
+      "end": 8.854
+    },
+    {
+      "text": "en",
+      "start": 8.867,
+      "end": 9.01
+    },
+    {
+      "text": "capas",
+      "start": 9.023,
+      "end": 9.349
+    },
+    {
+      "text": "y",
+      "start": 9.375,
+      "end": 9.401
+    },
+    {
+      "text": "partículas",
+      "start": 9.479,
+      "end": 10.065
+    },
+    {
+      "text": "vivas",
+      "start": 10.091,
+      "end": 10.534
+    },
+    {
+      "text": "Hacemos",
+      "start": 11.458,
+      "end": 11.901
+    },
+    {
+      "text": "acercamiento",
+      "start": 11.901,
+      "end": 12.591
+    },
+    {
+      "text": "hacia",
+      "start": 12.591,
+      "end": 12.813
+    },
+    {
+      "text": "el",
+      "start": 12.865,
+      "end": 12.904
+    },
+    {
+      "text": "interior",
+      "start": 12.93,
+      "end": 13.346
+    },
+    {
+      "text": "de",
+      "start": 13.398,
+      "end": 13.464
+    },
+    {
+      "text": "un",
+      "start": 13.529,
+      "end": 13.659
+    },
+    {
+      "text": "átomo",
+      "start": 13.672,
+      "end": 14.089
+    },
+    {
+      "text": "donde",
+      "start": 14.414,
+      "end": 14.596
+    },
+    {
+      "text": "cada",
+      "start": 14.688,
+      "end": 14.935
+    },
+    {
+      "text": "órbita",
+      "start": 15.0,
+      "end": 15.417
+    },
+    {
+      "text": "sigue",
+      "start": 15.443,
+      "end": 15.729
+    },
+    {
+      "text": "un",
+      "start": 15.768,
+      "end": 15.925
+    },
+    {
+      "text": "ritmo",
+      "start": 15.938,
+      "end": 16.276
+    },
+    {
+      "text": "perfecto",
+      "start": 16.341,
+      "end": 16.849
+    },
+    {
+      "text": "Luego",
+      "start": 17.747,
+      "end": 18.177
+    },
+    {
+      "text": "el",
+      "start": 18.49,
+      "end": 18.607
+    },
+    {
+      "text": "espacio",
+      "start": 18.607,
+      "end": 19.01
+    },
+    {
+      "text": "entero",
+      "start": 19.023,
+      "end": 19.388
+    },
+    {
+      "text": "se",
+      "start": 19.414,
+      "end": 19.518
+    },
+    {
+      "text": "transforma",
+      "start": 19.583,
+      "end": 20.104
+    },
+    {
+      "text": "en",
+      "start": 20.182,
+      "end": 20.221
+    },
+    {
+      "text": "un",
+      "start": 20.247,
+      "end": 20.43
+    },
+    {
+      "text": "campo",
+      "start": 20.443,
+      "end": 20.729
+    },
+    {
+      "text": "de",
+      "start": 20.755,
+      "end": 20.82
+    },
+    {
+      "text": "puntos",
+      "start": 20.924,
+      "end": 21.276
+    },
+    {
+      "text": "que",
+      "start": 21.328,
+      "end": 21.38
+    },
+    {
+      "text": "ondula",
+      "start": 21.393,
+      "end": 21.771
+    },
+    {
+      "text": "como",
+      "start": 21.849,
+      "end": 22.018
+    },
+    {
+      "text": "el",
+      "start": 22.07,
+      "end": 22.135
+    },
+    {
+      "text": "universo",
+      "start": 22.161,
+      "end": 22.669
+    },
+    {
+      "text": "de",
+      "start": 22.708,
+      "end": 22.773
+    },
+    {
+      "text": "QuantumFracture",
+      "start": 22.852,
+      "end": 23.646
+    },
+    {
+      "text": "Y",
+      "start": 24.583,
+      "end": 24.661
+    },
+    {
+      "text": "al",
+      "start": 24.674,
+      "end": 24.805
+    },
+    {
+      "text": "final",
+      "start": 24.818,
+      "end": 25.247
+    },
+    {
+      "text": "las",
+      "start": 25.508,
+      "end": 25.716
+    },
+    {
+      "text": "formas",
+      "start": 25.755,
+      "end": 26.211
+    },
+    {
+      "text": "las",
+      "start": 26.51,
+      "end": 26.706
+    },
+    {
+      "text": "esferas",
+      "start": 26.706,
+      "end": 27.161
+    },
+    {
+      "text": "y",
+      "start": 27.174,
+      "end": 27.214
+    },
+    {
+      "text": "las",
+      "start": 27.24,
+      "end": 27.422
+    },
+    {
+      "text": "ecuaciones",
+      "start": 27.435,
+      "end": 27.982
+    },
+    {
+      "text": "se",
+      "start": 27.982,
+      "end": 28.125
+    },
+    {
+      "text": "unen",
+      "start": 28.177,
+      "end": 28.411
+    },
+    {
+      "text": "en",
+      "start": 28.424,
+      "end": 28.581
+    },
+    {
+      "text": "pantalla",
+      "start": 28.581,
+      "end": 29.023
+    },
+    {
+      "text": "para",
+      "start": 29.115,
+      "end": 29.271
+    },
+    {
+      "text": "que",
+      "start": 29.336,
+      "end": 29.388
+    },
+    {
+      "text": "cualquier",
+      "start": 29.453,
+      "end": 29.818
+    },
+    {
+      "text": "idea",
+      "start": 29.844,
+      "end": 30.143
+    },
+    {
+      "text": "de",
+      "start": 30.169,
+      "end": 30.247
+    },
+    {
+      "text": "tu",
+      "start": 30.326,
+      "end": 30.391
+    },
+    {
+      "text": "cabeza",
+      "start": 30.443,
+      "end": 30.833
+    },
+    {
+      "text": "cobre",
+      "start": 30.911,
+      "end": 31.159
+    },
+    {
+      "text": "vida",
+      "start": 31.198,
+      "end": 31.536
+    }
+  ],
+  "chunks": [
+    {
+      "start": 0.102,
+      "end": 2.537,
+      "text": "Imagina poder contar una idea matemática"
+    },
+    {
+      "start": 2.602,
+      "end": 4.126,
+      "text": "como si fuera una película"
+    },
+    {
+      "start": 5.052,
+      "end": 6.94,
+      "text": "Empezamos desde una pregunta simple"
+    },
+    {
+      "start": 7.253,
+      "end": 9.401,
+      "text": "acompañados por un horizonte en capas y"
+    },
+    {
+      "start": 9.479,
+      "end": 10.534,
+      "text": "partículas vivas"
+    },
+    {
+      "start": 11.458,
+      "end": 13.464,
+      "text": "Hacemos acercamiento hacia el interior de"
+    },
+    {
+      "start": 13.529,
+      "end": 16.276,
+      "text": "un átomo donde cada órbita sigue un ritmo"
+    },
+    {
+      "start": 16.341,
+      "end": 16.849,
+      "text": "perfecto"
+    },
+    {
+      "start": 17.747,
+      "end": 20.43,
+      "text": "Luego el espacio entero se transforma en un"
+    },
+    {
+      "start": 20.443,
+      "end": 22.669,
+      "text": "campo de puntos que ondula como el universo"
+    },
+    {
+      "start": 22.708,
+      "end": 23.646,
+      "text": "de QuantumFracture"
+    },
+    {
+      "start": 24.583,
+      "end": 27.214,
+      "text": "Y al final las formas las esferas y"
+    },
+    {
+      "start": 27.24,
+      "end": 29.388,
+      "text": "las ecuaciones se unen en pantalla para que"
+    },
+    {
+      "start": 29.453,
+      "end": 31.536,
+      "text": "cualquier idea de tu cabeza cobre vida"
+    }
+  ]
+}

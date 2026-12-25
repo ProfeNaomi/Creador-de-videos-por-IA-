@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,46,&H00FFFFFF,&H00FFFFFF,&H20200711,&H6E000000,0,0,0,0,100,100,0,0,1,2.2,1.6,2,140,140,42,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.42,Default,,0,0,0,,El proyecto es súper factible y al ser
+Dialogue: 0,0:00:02.50,0:00:04.74,Default,,0,0,0,,para tu propio uso puedes armarlo en
+Dialogue: 0,0:00:04.76,0:00:06.98,Default,,0,0,0,,Santiago con un presupuesto bien acotado
+Dialogue: 0,0:00:07.25,0:00:09.37,Default,,0,0,0,,comprando en tiendas locales de robótica
+Dialogue: 0,0:00:09.44,0:00:12.85,Default,,0,0,0,,como MechatronicStore AFEL MaxElectrónica o
+Dialogue: 0,0:00:12.90,0:00:14.20,Default,,0,0,0,,MCI Electronics
+Dialogue: 0,0:00:15.14,0:00:17.28,Default,,0,0,0,,Aquí tienes el presupuesto real en pesos
+Dialogue: 0,0:00:17.33,0:00:20.44,Default,,0,0,0,,chilenos CLP dividido entre materiales
+Dialogue: 0,0:00:20.44,0:00:22.70,Default,,0,0,0,,electrónicos los que van puestos en el
+Dialogue: 0,0:00:22.72,0:00:25.05,Default,,0,0,0,,guante y herramientas de taller que te
+Dialogue: 0,0:00:25.13,0:00:27.27,Default,,0,0,0,,quedarán para cuando expandas el sistema a
+Dialogue: 0,0:00:27.37,0:00:28.36,Default,,0,0,0,,codos y piernas

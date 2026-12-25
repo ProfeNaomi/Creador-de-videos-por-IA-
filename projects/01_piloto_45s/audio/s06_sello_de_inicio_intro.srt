@@ -1,0 +1,47 @@
+1
+00:00:00,102 --> 00:00:02,420
+El proyecto es súper factible y al ser
+
+2
+00:00:02,498 --> 00:00:04,738
+para tu propio uso puedes armarlo en
+
+3
+00:00:04,764 --> 00:00:06,977
+Santiago con un presupuesto bien acotado
+
+4
+00:00:07,251 --> 00:00:09,373
+comprando en tiendas locales de robótica
+
+5
+00:00:09,438 --> 00:00:12,849
+como MechatronicStore AFEL MaxElectrónica o
+
+6
+00:00:12,902 --> 00:00:14,204
+MCI Electronics
+
+7
+00:00:15,143 --> 00:00:17,279
+Aquí tienes el presupuesto real en pesos
+
+8
+00:00:17,331 --> 00:00:20,443
+chilenos CLP dividido entre materiales
+
+9
+00:00:20,443 --> 00:00:22,695
+electrónicos los que van puestos en el
+
+10
+00:00:22,721 --> 00:00:25,052
+guante y herramientas de taller que te
+
+11
+00:00:25,130 --> 00:00:27,266
+quedarán para cuando expandas el sistema a
+
+12
+00:00:27,370 --> 00:00:28,359
+codos y piernas

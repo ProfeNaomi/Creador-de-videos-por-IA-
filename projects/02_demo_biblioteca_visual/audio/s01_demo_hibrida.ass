@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Segoe UI,46,&H00FFFFFF,&H00FFFFFF,&H20200711,&H6E000000,0,0,0,0,100,100,0,0,1,2.2,1.6,2,140,140,42,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.54,Default,,0,0,0,,Imagina poder contar una idea matemática
+Dialogue: 0,0:00:02.60,0:00:04.13,Default,,0,0,0,,como si fuera una película
+Dialogue: 0,0:00:05.05,0:00:06.94,Default,,0,0,0,,Empezamos desde una pregunta simple
+Dialogue: 0,0:00:07.25,0:00:09.40,Default,,0,0,0,,acompañados por un horizonte en capas y
+Dialogue: 0,0:00:09.48,0:00:10.53,Default,,0,0,0,,partículas vivas
+Dialogue: 0,0:00:11.46,0:00:13.46,Default,,0,0,0,,Hacemos acercamiento hacia el interior de
+Dialogue: 0,0:00:13.53,0:00:16.28,Default,,0,0,0,,un átomo donde cada órbita sigue un ritmo
+Dialogue: 0,0:00:16.34,0:00:16.85,Default,,0,0,0,,perfecto
+Dialogue: 0,0:00:17.75,0:00:20.43,Default,,0,0,0,,Luego el espacio entero se transforma en un
+Dialogue: 0,0:00:20.44,0:00:22.67,Default,,0,0,0,,campo de puntos que ondula como el universo
+Dialogue: 0,0:00:22.71,0:00:23.65,Default,,0,0,0,,de QuantumFracture
+Dialogue: 0,0:00:24.58,0:00:27.21,Default,,0,0,0,,Y al final las formas las esferas y
+Dialogue: 0,0:00:27.24,0:00:29.39,Default,,0,0,0,,las ecuaciones se unen en pantalla para que
+Dialogue: 0,0:00:29.45,0:00:31.54,Default,,0,0,0,,cualquier idea de tu cabeza cobre vida

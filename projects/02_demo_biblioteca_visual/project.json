@@ -1,0 +1,20 @@
+{
+  "id": "02_demo_biblioteca_visual",
+  "title": "Demo · Biblioteca Visual (QF + En Pocas Palabras + Manim)",
+  "description": "Demostración de ~30 segundos mostrando los nuevos módulos reutilizables: horizonte con paralaje, personaje guía con rim-light, átomo animado, campo de puntos 2.5D en onda, esfera con grilla y cámara cinematográfica.",
+  "created_at": "2026-12-25T16:40:00",
+  "updated_at": "2026-12-25T16:39:34",
+  "scenes": [
+    {
+      "id": "s01_demo_hibrida",
+      "type": "escena",
+      "title": "Imaginando las matemáticas en movimiento",
+      "breadcrumb": "DEMO · BIBLIOTECA VISUAL",
+      "script": "Imagina poder contar una idea matemática como si fuera una película. Empezamos desde una pregunta simple, acompañados por un horizonte en capas y partículas vivas. Hacemos acercamiento hacia el interior de un átomo, donde cada órbita sigue un ritmo perfecto. Luego, el espacio entero se transforma en un campo de puntos que ondula como el universo de QuantumFracture. Y al final, las formas, las esferas y las ecuaciones se unen en pantalla para que cualquier idea de tu cabeza cobre vida.",
+      "visual_direction": "1. Horizonte en 3 capas estilo En Pocas Palabras con movimiento de paralaje + personaje guía minimalista en pose pensativa con partículas orbitando alrededor.\n2. El personaje cambia a pose señalando y aparece un átomo luminoso con 3 órbitas y electrones en movimiento continuo; la cámara hace zoom suave hacia el átomo.\n3. Transición hacia un campo de puntos luminosos en 2.5D (estilo QuantumFracture) que se deforma formando ondas y un pico dorado.\n4. Al cierre, emerge una esfera brillante con grilla sobre una tipografía matemática limpia y la ecuación de onda/armonía en LaTeX.",
+      "notes": "Demo técnica de tu nueva Biblioteca Visual (engine/visuals/). Cada uno de estos elementos se puede combinar en cualquier escena de tus futuros videos de 5 a 6 minutos.",
+      "status": "renderizada",
+      "audio_source": "tts"
+    }
+  ]
+}

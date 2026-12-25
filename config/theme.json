@@ -1,27 +1,27 @@
 {
-  "preset_id": "amatista_nocturno",
-  "preset_name": "Amatista Nocturno",
-  "description": "Morado profundo elegante con acentos dorados y lavanda luminoso.",
+  "preset_id": "violeta_dorado",
+  "preset_name": "Violeta & Dorado Imperial",
+  "description": "Fondo ciruela-índigo vibrante con oro cálido y turquesa científico.",
   "colors": {
-    "bg_center": "#21113b",
-    "bg_edge": "#0c0618",
-    "primary": "#f4c95d",
-    "secondary": "#b794f4",
-    "text": "#f8f5ff",
-    "muted": "#b8accf",
-    "highlight": "#5eead4",
-    "alert": "#fb7185",
-    "card_bg": "#1a0f2e",
-    "card_border": "#6d4aa3"
+    "bg_center": "#2c134b",
+    "bg_edge": "#110720",
+    "primary": "#f4c652",
+    "secondary": "#24bdff",
+    "text": "#faf5ff",
+    "muted": "#c4b5dc",
+    "highlight": "#1dfcaa",
+    "alert": "#ec5151",
+    "card_bg": "#21103a",
+    "card_border": "#8b5cf6"
   },
-  "background_style": "radial_stars",
+  "background_style": "radial",
   "typography": {
     "title_font": "Segoe UI",
     "body_font": "Segoe UI"
   },
   "branding": {
-    "channel_name": "Matemática en Historia",
-    "watermark_text": "M·H",
+    "channel_name": "Transformada de Naomi",
+    "watermark_text": "Nao",
     "show_watermark": true,
     "show_breadcrumb": true
   },
@@ -29,7 +29,7 @@
     "enabled": true,
     "font_size": 46,
     "color": "#ffffff",
-    "outline_color": "#0c0618",
+    "outline_color": "#110720",
     "margin_bottom": 42
   }
 }

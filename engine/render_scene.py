@@ -17,11 +17,9 @@ from engine.voice import synthesize_voice
 
 def _detect_scene_class(code_path: Path) -> str:
     content = code_path.read_text(encoding="utf-8")
-    match = re.search(r"class\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*EstudioScene\s*\)", content)
+    match = re.search(r"class\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*(?:EstudioScene|EstudioMovingScene|Scene|MovingCameraScene)\s*\)", content)
     if not match:
-        match = re.search(r"class\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(\s*Scene\s*\)", content)
-    if not match:
-        raise ValueError(f"No se encontró ninguna subclase de EstudioScene en {code_path}")
+        raise ValueError(f"No se encontró ninguna subclase de EstudioScene/EstudioMovingScene en {code_path}")
     return match.group(1)
 
 
@@ -47,7 +45,19 @@ def render_single_scene(
 
     audio_path = proj_dir / "audio" / f"{scene_id}.mp3"
     ass_path = proj_dir / "audio" / f"{scene_id}.ass"
-    if regenerate_voice or not audio_path.exists():
+    raw_recording = next(
+        (p for p in (proj_dir / "audio").glob(f"{scene_id}_raw.*") if p.is_file()),
+        None,
+    )
+    if raw_recording is not None and scene.get("audio_source") == "mic":
+        from engine.audio_studio import process_recorded_voice, transcribe_audio_with_timestamps
+
+        if regenerate_voice or not audio_path.exists():
+            process_recorded_voice(raw_recording, audio_path)
+            voice_info = transcribe_audio_with_timestamps(audio_path, fallback_script=scene.get("script", ""))
+        else:
+            voice_info = {"audio_path": str(audio_path), "ass_path": str(ass_path)}
+    elif regenerate_voice or not audio_path.exists():
         if not scene.get("script", "").strip():
             raise ValueError("La escena no tiene guion escrito para generar voz.")
         voice_info = synthesize_voice(scene["script"], audio_path, generate_subs=True)

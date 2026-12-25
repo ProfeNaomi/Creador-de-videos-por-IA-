@@ -21,6 +21,7 @@ from manim import (
     Group,
     ImageMobject,
     Line,
+    MovingCameraScene,
     RoundedRectangle,
     Scene,
     Text,
@@ -255,3 +256,23 @@ class EstudioScene(Scene):
             self.play_synced(FadeIn(items[-1], shift=UP * 0.15), run_time=0.45)
         self.wait_synced(hold)
         return group
+
+
+class EstudioMovingScene(EstudioScene, MovingCameraScene):
+    """Escena base con cámara cinematográfica (zooms suaves y paneos) + estética del Estudio."""
+
+    def setup(self) -> None:
+        MovingCameraScene.setup(self)
+        EstudioScene.setup(self)
+        self.camera.frame.save_state()
+
+    def zoom_to(self, target: Any, width: float = 7.2, run_time: float = 1.2) -> None:
+        point = target.get_center() if hasattr(target, "get_center") else target
+        self.play_synced(
+            self.camera.frame.animate.move_to(point).set(width=width),
+            run_time=run_time,
+        )
+
+    def reset_camera(self, run_time: float = 1.1) -> None:
+        self.play_synced(self.camera.frame.animate.restore(), run_time=run_time)
+

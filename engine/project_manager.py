@@ -119,6 +119,7 @@ def save_project_raw(project_id: str, data: dict[str, Any]) -> dict[str, Any]:
                 "visual_direction": s.get("visual_direction", ""),
                 "notes": s.get("notes", ""),
                 "status": s.get("status", "borrador"),
+                "audio_source": s.get("audio_source", "tts"),
             }
         )
     payload = {
@@ -199,7 +200,7 @@ def update_scene(project_id: str, scene_id: str, updates: dict[str, Any]) -> dic
     found = False
     for s in project["scenes"]:
         if s["id"] == scene_id:
-            for field in ("title", "type", "breadcrumb", "script", "visual_direction", "notes", "status"):
+            for field in ("title", "type", "breadcrumb", "script", "visual_direction", "notes", "status", "audio_source"):
                 if field in updates:
                     s[field] = updates[field]
             found = True

@@ -707,6 +707,89 @@ textarea {
 }
 
 /* ==================== VOZ ==================== */
+.my-voice-hero {
+  border-color: rgba(244, 201, 93, 0.35);
+  background: linear-gradient(145deg, rgba(35, 19, 64, 0.96), rgba(20, 11, 38, 0.96));
+}
+
+.my-voice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.my-voice-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.my-voice-record-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-record {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #fff;
+}
+
+.btn-record:hover {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+.btn-record.recording {
+  animation: pulseRec 1.1s infinite;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.3);
+}
+
+@keyframes pulseRec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.my-voice-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ab-comparator {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ab-comparator h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.ab-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 10px;
+}
+
+.ab-box.ab-highlight {
+  border-color: rgba(244, 201, 93, 0.5);
+  background: rgba(244, 201, 93, 0.06);
+}
+
+.ab-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #efe7ff;
+}
+
 .voice-layout {
   display: grid;
   grid-template-columns: 1.2fr 0.9fr;
@@ -829,7 +912,8 @@ textarea {
   .workspace-grid,
   .editor-columns,
   .theme-layout,
-  .voice-layout {
+  .voice-layout,
+  .my-voice-grid {
     grid-template-columns: 1fr;
   }
 }

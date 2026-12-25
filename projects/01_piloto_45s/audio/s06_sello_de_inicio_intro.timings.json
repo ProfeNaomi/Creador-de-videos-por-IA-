@@ -1,0 +1,420 @@
+{
+  "duration": 29.304,
+  "voice_id": "es-CL-CatalinaNeural",
+  "provider": "edge_tts",
+  "text": "El proyecto es súper factible y, al ser para tu propio uso, puedes armarlo en Santiago con un presupuesto bien acotado (comprando en tiendas locales de robótica como MechatronicStore, AFEL, MaxElectrónica o MCI Electronics).   Aquí tienes el presupuesto real en pesos chilenos (CLP) dividido entre materiales electrónicos (los que van puestos en el guante) y herramientas de taller (que te quedarán para cuando expandas el sistema a codos y piernas):",
+  "words": [
+    {
+      "text": "El",
+      "start": 0.102,
+      "end": 0.219
+    },
+    {
+      "text": "proyecto",
+      "start": 0.284,
+      "end": 0.74
+    },
+    {
+      "text": "es",
+      "start": 0.74,
+      "end": 0.831
+    },
+    {
+      "text": "súper",
+      "start": 0.831,
+      "end": 1.118
+    },
+    {
+      "text": "factible",
+      "start": 1.157,
+      "end": 1.652
+    },
+    {
+      "text": "y",
+      "start": 1.73,
+      "end": 1.795
+    },
+    {
+      "text": "al",
+      "start": 2.055,
+      "end": 2.224
+    },
+    {
+      "text": "ser",
+      "start": 2.237,
+      "end": 2.42
+    },
+    {
+      "text": "para",
+      "start": 2.498,
+      "end": 2.641
+    },
+    {
+      "text": "tu",
+      "start": 2.719,
+      "end": 2.771
+    },
+    {
+      "text": "propio",
+      "start": 2.849,
+      "end": 3.162
+    },
+    {
+      "text": "uso",
+      "start": 3.214,
+      "end": 3.54
+    },
+    {
+      "text": "puedes",
+      "start": 3.891,
+      "end": 4.191
+    },
+    {
+      "text": "armarlo",
+      "start": 4.191,
+      "end": 4.62
+    },
+    {
+      "text": "en",
+      "start": 4.646,
+      "end": 4.738
+    },
+    {
+      "text": "Santiago",
+      "start": 4.764,
+      "end": 5.245
+    },
+    {
+      "text": "con",
+      "start": 5.31,
+      "end": 5.441
+    },
+    {
+      "text": "un",
+      "start": 5.454,
+      "end": 5.623
+    },
+    {
+      "text": "presupuesto",
+      "start": 5.623,
+      "end": 6.183
+    },
+    {
+      "text": "bien",
+      "start": 6.222,
+      "end": 6.404
+    },
+    {
+      "text": "acotado",
+      "start": 6.417,
+      "end": 6.977
+    },
+    {
+      "text": "comprando",
+      "start": 7.251,
+      "end": 7.706
+    },
+    {
+      "text": "en",
+      "start": 7.732,
+      "end": 7.889
+    },
+    {
+      "text": "tiendas",
+      "start": 7.915,
+      "end": 8.253
+    },
+    {
+      "text": "locales",
+      "start": 8.279,
+      "end": 8.696
+    },
+    {
+      "text": "de",
+      "start": 8.748,
+      "end": 8.813
+    },
+    {
+      "text": "robótica",
+      "start": 8.865,
+      "end": 9.373
+    },
+    {
+      "text": "como",
+      "start": 9.438,
+      "end": 9.633
+    },
+    {
+      "text": "MechatronicStore",
+      "start": 9.659,
+      "end": 10.623
+    },
+    {
+      "text": "AFEL",
+      "start": 10.896,
+      "end": 11.313
+    },
+    {
+      "text": "MaxElectrónica",
+      "start": 11.6,
+      "end": 12.706
+    },
+    {
+      "text": "o",
+      "start": 12.745,
+      "end": 12.849
+    },
+    {
+      "text": "MCI",
+      "start": 12.902,
+      "end": 13.383
+    },
+    {
+      "text": "Electronics",
+      "start": 13.409,
+      "end": 14.204
+    },
+    {
+      "text": "Aquí",
+      "start": 15.143,
+      "end": 15.417
+    },
+    {
+      "text": "tienes",
+      "start": 15.508,
+      "end": 15.833
+    },
+    {
+      "text": "el",
+      "start": 15.833,
+      "end": 15.898
+    },
+    {
+      "text": "presupuesto",
+      "start": 15.964,
+      "end": 16.523
+    },
+    {
+      "text": "real",
+      "start": 16.549,
+      "end": 16.81
+    },
+    {
+      "text": "en",
+      "start": 16.81,
+      "end": 16.979
+    },
+    {
+      "text": "pesos",
+      "start": 17.018,
+      "end": 17.279
+    },
+    {
+      "text": "chilenos",
+      "start": 17.331,
+      "end": 17.865
+    },
+    {
+      "text": "CLP",
+      "start": 18.112,
+      "end": 18.763
+    },
+    {
+      "text": "dividido",
+      "start": 19.036,
+      "end": 19.505
+    },
+    {
+      "text": "entre",
+      "start": 19.518,
+      "end": 19.753
+    },
+    {
+      "text": "materiales",
+      "start": 19.779,
+      "end": 20.443
+    },
+    {
+      "text": "electrónicos",
+      "start": 20.443,
+      "end": 21.224
+    },
+    {
+      "text": "los",
+      "start": 21.523,
+      "end": 21.68
+    },
+    {
+      "text": "que",
+      "start": 21.732,
+      "end": 21.81
+    },
+    {
+      "text": "van",
+      "start": 21.836,
+      "end": 22.057
+    },
+    {
+      "text": "puestos",
+      "start": 22.083,
+      "end": 22.474
+    },
+    {
+      "text": "en",
+      "start": 22.474,
+      "end": 22.552
+    },
+    {
+      "text": "el",
+      "start": 22.578,
+      "end": 22.695
+    },
+    {
+      "text": "guante",
+      "start": 22.721,
+      "end": 23.099
+    },
+    {
+      "text": "y",
+      "start": 23.333,
+      "end": 23.424
+    },
+    {
+      "text": "herramientas",
+      "start": 23.438,
+      "end": 23.997
+    },
+    {
+      "text": "de",
+      "start": 24.036,
+      "end": 24.089
+    },
+    {
+      "text": "taller",
+      "start": 24.167,
+      "end": 24.505
+    },
+    {
+      "text": "que",
+      "start": 24.844,
+      "end": 24.922
+    },
+    {
+      "text": "te",
+      "start": 25.0,
+      "end": 25.052
+    },
+    {
+      "text": "quedarán",
+      "start": 25.13,
+      "end": 25.612
+    },
+    {
+      "text": "para",
+      "start": 25.625,
+      "end": 25.781
+    },
+    {
+      "text": "cuando",
+      "start": 25.859,
+      "end": 26.055
+    },
+    {
+      "text": "expandas",
+      "start": 26.068,
+      "end": 26.602
+    },
+    {
+      "text": "el",
+      "start": 26.615,
+      "end": 26.706
+    },
+    {
+      "text": "sistema",
+      "start": 26.732,
+      "end": 27.174
+    },
+    {
+      "text": "a",
+      "start": 27.253,
+      "end": 27.266
+    },
+    {
+      "text": "codos",
+      "start": 27.37,
+      "end": 27.708
+    },
+    {
+      "text": "y",
+      "start": 27.734,
+      "end": 27.76
+    },
+    {
+      "text": "piernas",
+      "start": 27.852,
+      "end": 28.359
+    }
+  ],
+  "chunks": [
+    {
+      "start": 0.102,
+      "end": 2.42,
+      "text": "El proyecto es súper factible y al ser"
+    },
+    {
+      "start": 2.498,
+      "end": 4.738,
+      "text": "para tu propio uso puedes armarlo en"
+    },
+    {
+      "start": 4.764,
+      "end": 6.977,
+      "text": "Santiago con un presupuesto bien acotado"
+    },
+    {
+      "start": 7.251,
+      "end": 9.373,
+      "text": "comprando en tiendas locales de robótica"
+    },
+    {
+      "start": 9.438,
+      "end": 12.849,
+      "text": "como MechatronicStore AFEL MaxElectrónica o"
+    },
+    {
+      "start": 12.902,
+      "end": 14.204,
+      "text": "MCI Electronics"
+    },
+    {
+      "start": 15.143,
+      "end": 17.279,
+      "text": "Aquí tienes el presupuesto real en pesos"
+    },
+    {
+      "start": 17.331,
+      "end": 20.443,
+      "text": "chilenos CLP dividido entre materiales"
+    },
+    {
+      "start": 20.443,
+      "end": 22.695,
+      "text": "electrónicos los que van puestos en el"
+    },
+    {
+      "start": 22.721,
+      "end": 25.052,
+      "text": "guante y herramientas de taller que te"
+    },
+    {
+      "start": 25.13,
+      "end": 27.266,
+      "text": "quedarán para cuando expandas el sistema a"
+    },
+    {
+      "start": 27.37,
+      "end": 28.359,
+      "text": "codos y piernas"
+    }
+  ]
+}

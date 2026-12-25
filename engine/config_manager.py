@@ -174,6 +174,16 @@ DEFAULT_VOICE_CONFIG: dict[str, Any] = {
     "elevenlabs_api_key": "",
     "elevenlabs_voice_id": "",
     "elevenlabs_model_id": "eleven_multilingual_v2",
+    "my_voice": {
+        "preset": "voz_en_mi_cabeza",
+        "warmth_db": 6.0,
+        "presence_db": 1.5,
+        "de_ess_db": -3.5,
+        "pitch_semitones": -0.3,
+        "noise_reduction": True,
+        "trim_silences": False,
+        "use_whisper": True,
+    },
 }
 
 

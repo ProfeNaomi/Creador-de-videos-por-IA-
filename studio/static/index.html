@@ -135,8 +135,13 @@
 
                 <div class="editor-footer-actions">
                   <button class="btn btn-primary" id="btn-save-scene">💾 Guardar cambios</button>
-                  <button class="btn btn-secondary" id="btn-gen-scene-voice">🔊 Generar / escuchar voz</button>
-                  <button class="btn btn-ghost" id="btn-rerender-scene" style="display: none;">✨ Re-renderizar con estética/voz actual</button>
+                  <button class="btn btn-secondary" id="btn-record-scene-voice">🎤 Grabar mi voz</button>
+                  <label class="btn btn-ghost file-btn">
+                    📁 Subir mi audio
+                    <input type="file" id="upload-scene-voice-input" accept="audio/*" hidden />
+                  </label>
+                  <button class="btn btn-ghost" id="btn-gen-scene-voice">🤖 Voz IA</button>
+                  <button class="btn btn-ghost" id="btn-rerender-scene" style="display: none;">✨ Re-renderizar</button>
                   <button class="btn btn-danger-ghost" id="btn-delete-scene">Eliminar</button>
                 </div>
               </div>
@@ -257,49 +262,128 @@
 
     <!-- ==================== TAB 3: ESTUDIO DE VOZ ==================== -->
     <section id="tab-voice" class="tab-panel">
-      <div class="voice-layout">
-        <div class="card">
-          <h2>Voces naturales en español</h2>
-          <p class="hint">Haz clic en una voz, prueba cómo narra tu texto matemático y guárdala como predeterminada.</p>
+      <!-- BLOQUE PRINCIPAL: TU VOZ REAL ("Efecto Voz en mi Cabeza") -->
+      <div class="card my-voice-hero">
+        <div class="my-voice-header">
+          <div>
+            <h2>🎤 Tu Voz Real · Efecto «Voz en mi Cabeza»</h2>
+            <p class="hint">Simula la calidez de la conducción ósea (graves cálidos + agudos suaves + limpieza de estudio) para que tu grabación con micrófono suene más parecida a cómo la sientes al hablar.</p>
+          </div>
+          <div class="my-voice-record-controls">
+            <button class="btn btn-record" id="btn-my-voice-record">🔴 Grabar prueba (micrófono)</button>
+            <label class="btn btn-ghost file-btn">
+              📁 Subir grabación (.wav / .mp3 / .m4a)
+              <input type="file" id="my-voice-file-input" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
 
+        <div class="my-voice-grid">
+          <div>
+            <div class="section-label">Presets rápidos de calidez</div>
+            <div class="preset-grid" id="my-voice-preset-grid"></div>
+
+            <div class="section-label">Ajuste fino de tu timbre</div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="mv-warmth">Calidez / Graves (conducción ósea): <strong id="mv-warmth-lbl">+6.0 dB</strong></label>
+                <input type="range" id="mv-warmth" min="-2" max="10" step="0.5" value="6" />
+              </div>
+              <div class="field">
+                <label for="mv-presence">Claridad / Cercanía: <strong id="mv-presence-lbl">+1.5 dB</strong></label>
+                <input type="range" id="mv-presence" min="-2" max="6" step="0.5" value="1.5" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="mv-deess">Suavizar agudos / eses: <strong id="mv-deess-lbl">-3.5 dB</strong></label>
+                <input type="range" id="mv-deess" min="-8" max="2" step="0.5" value="-3.5" />
+              </div>
+              <div class="field">
+                <label for="mv-pitch">Tono sutil (semitonos): <strong id="mv-pitch-lbl">-0.3 st</strong></label>
+                <input type="range" id="mv-pitch" min="-2" max="2" step="0.1" value="-0.3" />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <label class="checkbox-field"><input type="checkbox" id="mv-denoise" checked /> Limpiar ruido de fondo</label>
+              <label class="checkbox-field"><input type="checkbox" id="mv-trim" /> Recortar pausas largas</label>
+              <label class="checkbox-field"><input type="checkbox" id="mv-whisper" checked /> Sincronizar con Whisper</label>
+            </div>
+
+            <div class="voice-actions" style="margin-top: 14px;">
+              <button class="btn btn-secondary" id="btn-mv-reprocess">✨ Aplicar filtro y comparar</button>
+              <button class="btn btn-primary" id="btn-mv-save">💾 Guardar este perfil como mi voz</button>
+            </div>
+          </div>
+
+          <div class="ab-comparator">
+            <h3>🎧 Comparador A / B (antes y después)</h3>
+            <p class="hint">Graba 10–15 segundos leyendo una frase de matemáticas y compara cómo suena cruda vs. procesada:</p>
+
+            <div class="ab-box">
+              <div class="ab-label">A · Tu grabación original (sin filtro)</div>
+              <audio id="mv-audio-raw" controls style="width: 100%; display: none;"></audio>
+              <p class="hint" id="mv-raw-empty">Aún no hay grabación de prueba.</p>
+            </div>
+
+            <div class="ab-box ab-highlight">
+              <div class="ab-label">B · Tu voz procesada (Efecto «Voz en mi Cabeza»)</div>
+              <audio id="mv-audio-proc" controls style="width: 100%; display: none;"></audio>
+              <p class="hint" id="mv-proc-empty">Aparecerá automáticamente al grabar o subir un audio.</p>
+            </div>
+
+            <div class="ab-box" id="mv-sts-box" style="display: none;">
+              <div class="ab-label">C · ElevenLabs Voice Changer (tu entonación + otro timbre)</div>
+              <audio id="mv-audio-sts" controls style="width: 100%;"></audio>
+            </div>
+            <button class="btn btn-ghost small" id="btn-mv-sts" style="margin-top: 8px;">🪄 Probar con ElevenLabs Voice Changer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE SECUNDARIO: VOCES IA Y ELEVENLABS -->
+      <div class="voice-layout" style="margin-top: 18px;">
+        <div class="card">
+          <h2>🤖 Voces neuronales de IA (para borradores rápidos)</h2>
+          <p class="hint">Útiles para previsualizar el ritmo de una escena antes de grabar con tu micrófono.</p>
           <div class="voice-grid" id="voice-grid"></div>
         </div>
 
         <div class="card voice-tester">
-          <h2>Probador de narración</h2>
+          <h2>Probador de voz IA y conexión ElevenLabs</h2>
           <div class="field">
             <label for="voice-test-text">Texto de prueba</label>
-            <textarea id="voice-test-text" rows="5">Imagina un mundo sin símbolos, sin relojes y sin números. Sin embargo, cada vez que alguien miraba el cielo o contaba las ovejas al atardecer, las matemáticas ya estaban respirando en silencio.</textarea>
+            <textarea id="voice-test-text" rows="4">Imagina un mundo sin símbolos, sin relojes y sin números. Sin embargo, cada vez que alguien miraba el cielo o contaba las ovejas al atardecer, las matemáticas ya estaban respirando en silencio.</textarea>
           </div>
 
           <div class="form-row-2">
             <div class="field">
-              <label for="voice-rate">Velocidad narrativa: <strong id="voice-rate-label">-4%</strong></label>
+              <label for="voice-rate">Velocidad: <strong id="voice-rate-label">-4%</strong></label>
               <input type="range" id="voice-rate" min="-20" max="15" step="1" value="-4" />
             </div>
             <div class="field">
-              <label for="voice-pitch">Tono de voz: <strong id="voice-pitch-label">+0Hz</strong></label>
+              <label for="voice-pitch">Tono: <strong id="voice-pitch-label">+0Hz</strong></label>
               <input type="range" id="voice-pitch" min="-8" max="8" step="1" value="0" />
             </div>
           </div>
 
           <div class="voice-actions">
-            <button class="btn btn-secondary" id="btn-test-voice">▶️ Escuchar prueba</button>
-            <button class="btn btn-primary" id="btn-save-voice">💾 Guardar como voz predeterminada</button>
+            <button class="btn btn-secondary" id="btn-test-voice">▶️ Escuchar voz IA</button>
+            <button class="btn btn-primary" id="btn-save-voice">💾 Guardar ajustes de voz</button>
           </div>
 
           <div class="voice-player-wrap" id="voice-player-wrap" style="display: none;">
             <audio id="voice-preview-audio" controls style="width: 100%;"></audio>
           </div>
 
-          <details class="advanced-voice">
-            <summary>Opción avanzada: conectar ElevenLabs (ultra-realismo)</summary>
-            <p class="hint">Las voces incluidas arriba son gratuitas e inmediatas. Si más adelante deseas usar ElevenLabs, coloca aquí tu clave y Voice ID:</p>
+          <details class="advanced-voice" open>
+            <summary>Clonación / Voice Changer con ElevenLabs</summary>
+            <p class="hint">Si clonas tu voz en ElevenLabs o quieres usar Voice Changer, pega aquí tu clave y Voice ID:</p>
             <div class="field">
-              <label for="voice-provider">Proveedor activo</label>
+              <label for="voice-provider">Proveedor de voz IA</label>
               <select id="voice-provider">
                 <option value="edge_tts">Voces Neuronales Incluidas (Gratis)</option>
-                <option value="elevenlabs">ElevenLabs API</option>
+                <option value="elevenlabs">ElevenLabs API (Clonación / TTS)</option>
               </select>
             </div>
             <div class="field">
@@ -308,7 +392,7 @@
             </div>
             <div class="field">
               <label for="el-voice-id">ElevenLabs Voice ID</label>
-              <input type="text" id="el-voice-id" placeholder="Ej: 21m00Tcm4TlvDq8ikWAM" />
+              <input type="text" id="el-voice-id" placeholder="Ej: ID de tu voz clonada" />
             </div>
           </details>
         </div>

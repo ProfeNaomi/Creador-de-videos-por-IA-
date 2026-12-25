@@ -3,7 +3,7 @@
   "title": "Piloto 45s · El primer latido de los números",
   "description": "Primera escena piloto de ~45 segundos para probar estética morada, voz natural, animaciones en Manim y subtítulos sincronizados.",
   "created_at": "2026-12-25T14:40:00",
-  "updated_at": "2026-12-25T14:43:48",
+  "updated_at": "2026-12-25T16:18:08",
   "scenes": [
     {
       "id": "s01_origen_numeros",
@@ -14,6 +14,56 @@
       "visual_direction": "1. Comienza con una portada limpia: 'CAPÍTULO 1' y el título dorado 'El primer latido de los números' con línea animada sobre el fondo morado con estrellas suaves.\n2. Al hablar de 'piedras' y 'uno, dos, tres, cuatro, cinco', aparecen cinco puntos luminosos uno por uno con su conteo debajo.\n3. Al mencionar 'fila infinita' y 'números naturales', las piedras se transforman en una recta numérica con los naturales (1 al 5) y una cápsula con el símbolo N.\n4. Al hablar del 'cero' como un faro, la recta se amplía y el 0 se enciende en dorado con un halo suave en el centro.\n5. Al mencionar el 'mundo espejo' y 'bajo cero', la recta se extiende hacia los negativos (-5 a -1) con arcos simétricos que conectan cada número con su opuesto, y arriba aparece la tarjeta de los números enteros Z.",
       "notes": "Escena piloto de prueba (~45 s). Puedes editar el texto, cambiar colores en Estética o probar otra voz en Estudio de Voz y re-renderizarla.",
       "status": "renderizada"
+    },
+    {
+      "id": "s02_escena_2",
+      "type": "escena",
+      "title": "Escena 2",
+      "breadcrumb": "",
+      "script": "",
+      "visual_direction": "",
+      "notes": "",
+      "status": "borrador"
+    },
+    {
+      "id": "s03_escena_3",
+      "type": "escena",
+      "title": "Escena 3",
+      "breadcrumb": "",
+      "script": "",
+      "visual_direction": "",
+      "notes": "",
+      "status": "borrador"
+    },
+    {
+      "id": "s04_escena_4",
+      "type": "escena",
+      "title": "Escena 4",
+      "breadcrumb": "",
+      "script": "",
+      "visual_direction": "",
+      "notes": "",
+      "status": "borrador"
+    },
+    {
+      "id": "s05_escena_5",
+      "type": "escena",
+      "title": "Escena 5",
+      "breadcrumb": "",
+      "script": "",
+      "visual_direction": "",
+      "notes": "",
+      "status": "borrador"
+    },
+    {
+      "id": "s06_sello_de_inicio_intro",
+      "type": "intro",
+      "title": "Sello de inicio (Intro)",
+      "breadcrumb": "",
+      "script": "El proyecto es súper factible y, al ser para tu propio uso, puedes armarlo en Santiago con un presupuesto bien acotado (comprando en tiendas locales de robótica como MechatronicStore, AFEL, MaxElectrónica o MCI Electronics).   Aquí tienes el presupuesto real en pesos chilenos (CLP) dividido entre materiales electrónicos (los que van puestos en el guante) y herramientas de taller (que te quedarán para cuando expandas el sistema a codos y piernas):",
+      "visual_direction": "",
+      "notes": "",
+      "status": "borrador"
     }
   ]
 }

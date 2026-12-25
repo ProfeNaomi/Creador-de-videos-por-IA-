@@ -3,10 +3,16 @@ const state = {
   presets: {},
   voice: null,
   voiceCatalog: [],
+  myVoicePresets: {},
   projects: [],
   currentProject: null,
   currentSceneId: null,
 };
+
+let activeRecorder = null;
+let activeStream = null;
+let recordedChunks = [];
+let recordInterval = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -177,7 +183,132 @@ function bindThemeEvents() {
   });
 }
 
-// ==================== ESTUDIO DE VOZ ====================
+// ==================== ESTUDIO DE VOZ (PROPIA + IA) ====================
+function renderMyVoicePresets() {
+  const grid = $("my-voice-preset-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  const activeId = state.voice?.my_voice?.preset || "voz_en_mi_cabeza";
+  Object.values(state.myVoicePresets).forEach((p) => {
+    const card = document.createElement("div");
+    card.className = "preset-card" + (activeId === p.id ? " active" : "");
+    card.innerHTML = `
+      <div class="preset-name">${p.name}</div>
+      <div class="preset-desc">${p.description}</div>
+    `;
+    card.addEventListener("click", () => {
+      state.voice.my_voice = {
+        ...(state.voice.my_voice || {}),
+        preset: p.id,
+        warmth_db: p.warmth_db,
+        presence_db: p.presence_db,
+        de_ess_db: p.de_ess_db,
+        pitch_semitones: p.pitch_semitones,
+        noise_reduction: p.noise_reduction,
+        trim_silences: p.trim_silences,
+      };
+      syncMyVoiceControls();
+      renderMyVoicePresets();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function syncMyVoiceControls() {
+  const mv = state.voice?.my_voice || {};
+  const w = Number(mv.warmth_db ?? 6.0);
+  const pr = Number(mv.presence_db ?? 1.5);
+  const de = Number(mv.de_ess_db ?? -3.5);
+  const pt = Number(mv.pitch_semitones ?? -0.3);
+
+  $("mv-warmth").value = w;
+  $("mv-warmth-lbl").textContent = `${w >= 0 ? "+" : ""}${w.toFixed(1)} dB`;
+  $("mv-presence").value = pr;
+  $("mv-presence-lbl").textContent = `${pr >= 0 ? "+" : ""}${pr.toFixed(1)} dB`;
+  $("mv-deess").value = de;
+  $("mv-deess-lbl").textContent = `${de >= 0 ? "+" : ""}${de.toFixed(1)} dB`;
+  $("mv-pitch").value = pt;
+  $("mv-pitch-lbl").textContent = `${pt >= 0 ? "+" : ""}${pt.toFixed(1)} st`;
+  $("mv-denoise").checked = Boolean(mv.noise_reduction ?? true);
+  $("mv-trim").checked = Boolean(mv.trim_silences ?? false);
+  $("mv-whisper").checked = Boolean(mv.use_whisper ?? true);
+}
+
+function readMyVoiceControls() {
+  if (!state.voice.my_voice) state.voice.my_voice = {};
+  state.voice.my_voice.warmth_db = parseFloat($("mv-warmth").value);
+  state.voice.my_voice.presence_db = parseFloat($("mv-presence").value);
+  state.voice.my_voice.de_ess_db = parseFloat($("mv-deess").value);
+  state.voice.my_voice.pitch_semitones = parseFloat($("mv-pitch").value);
+  state.voice.my_voice.noise_reduction = $("mv-denoise").checked;
+  state.voice.my_voice.trim_silences = $("mv-trim").checked;
+  state.voice.my_voice.use_whisper = $("mv-whisper").checked;
+  return state.voice.my_voice;
+}
+
+async function startStopMicRecording(buttonEl, idleLabel, onAudioBlob) {
+  if (activeRecorder && activeRecorder.state === "recording") {
+    activeRecorder.stop();
+    clearInterval(recordInterval);
+    buttonEl.classList.remove("recording");
+    buttonEl.textContent = "⏳ Procesando...";
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast("Tu micrófono no pudo abrirse aquí; usa «Subir grabación» (.wav/.mp3).", 4500);
+    return;
+  }
+
+  try {
+    activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recordedChunks = [];
+    const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
+    activeRecorder = new MediaRecorder(activeStream, { mimeType: mime });
+    activeRecorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+    activeRecorder.onstop = async () => {
+      activeStream.getTracks().forEach((t) => t.stop());
+      const blob = new Blob(recordedChunks, { type: "audio/webm" });
+      try {
+        await onAudioBlob(blob, "grabacion.webm");
+      } finally {
+        buttonEl.textContent = idleLabel;
+      }
+    };
+    activeRecorder.start();
+    let secs = 0;
+    buttonEl.classList.add("recording");
+    buttonEl.textContent = "⏹️ Detener (0s)";
+    recordInterval = setInterval(() => {
+      secs += 1;
+      buttonEl.textContent = `⏹️ Detener (${secs}s)`;
+    }, 1000);
+  } catch (err) {
+    showToast(`No se pudo acceder al micrófono (${err.message}). Puedes usar «Subir grabación».`, 5000);
+    buttonEl.textContent = idleLabel;
+  }
+}
+
+async function uploadMyVoiceBlob(blobOrFile, filename) {
+  const settings = readMyVoiceControls();
+  const form = new FormData();
+  form.append("file", blobOrFile, filename || blobOrFile.name || "prueba.webm");
+  form.append("settings_json", JSON.stringify(settings));
+  const res = await api("/api/voice/my-voice/upload", { method: "POST", body: form });
+  const t = Date.now();
+  $("mv-audio-raw").src = `${res.raw_url}?t=${t}`;
+  $("mv-audio-raw").style.display = "block";
+  $("mv-raw-empty").style.display = "none";
+
+  $("mv-audio-proc").src = `${res.processed_url}?t=${t}`;
+  $("mv-audio-proc").style.display = "block";
+  $("mv-proc-empty").style.display = "none";
+  $("mv-audio-proc").play().catch(() => {});
+  showToast(`¡Listo! Compara A (original) vs B (cálida) · ${res.duration.toFixed(1)} s 🎧`, 3800);
+}
+
 function renderVoices() {
   const grid = $("voice-grid");
   grid.innerHTML = "";
@@ -224,6 +355,99 @@ function readVoiceFromControls() {
 }
 
 function bindVoiceEvents() {
+  // Sliders "Voz en mi cabeza"
+  [
+    ["mv-warmth", "mv-warmth-lbl", " dB"],
+    ["mv-presence", "mv-presence-lbl", " dB"],
+    ["mv-deess", "mv-deess-lbl", " dB"],
+    ["mv-pitch", "mv-pitch-lbl", " st"],
+  ].forEach(([id, lblId, unit]) => {
+    $(id).addEventListener("input", () => {
+      const val = parseFloat($(id).value);
+      $(lblId).textContent = `${val >= 0 ? "+" : ""}${val.toFixed(1)}${unit}`;
+    });
+  });
+
+  $("btn-my-voice-record").addEventListener("click", () => {
+    startStopMicRecording($("btn-my-voice-record"), "🔴 Grabar prueba (micrófono)", uploadMyVoiceBlob);
+  });
+
+  $("my-voice-file-input").addEventListener("change", async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    try {
+      await uploadMyVoiceBlob(file, file.name);
+    } catch (err) {
+      showToast(err.message, 4500);
+    } finally {
+      ev.target.value = "";
+    }
+  });
+
+  $("btn-mv-reprocess").addEventListener("click", async () => {
+    const btn = $("btn-mv-reprocess");
+    btn.disabled = true;
+    btn.textContent = "⏳ Procesando...";
+    try {
+      const settings = readMyVoiceControls();
+      const res = await api("/api/voice/my-voice/reprocess", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings),
+      });
+      $("mv-audio-proc").src = `${res.processed_url}?t=${Date.now()}`;
+      $("mv-audio-proc").style.display = "block";
+      $("mv-proc-empty").style.display = "none";
+      $("mv-audio-proc").play().catch(() => {});
+      showToast("Filtro aplicado · escucha B para comparar ✨");
+    } catch (err) {
+      showToast(err.message, 4000);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "✨ Aplicar filtro y comparar";
+    }
+  });
+
+  $("btn-mv-save").addEventListener("click", async () => {
+    readMyVoiceControls();
+    readVoiceFromControls();
+    try {
+      const res = await api("/api/voice", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state.voice),
+      });
+      state.voice = res.voice;
+      showToast("Perfil de tu voz guardado como predeterminado 🎤");
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  $("btn-mv-sts").addEventListener("click", async () => {
+    readVoiceFromControls();
+    await api("/api/voice", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state.voice),
+    });
+    const btn = $("btn-mv-sts");
+    btn.disabled = true;
+    btn.textContent = "⏳ Transformando en ElevenLabs...";
+    try {
+      const res = await api("/api/voice/my-voice/elevenlabs-sts", { method: "POST" });
+      $("mv-sts-box").style.display = "block";
+      $("mv-audio-sts").src = `${res.sts_url}?t=${Date.now()}`;
+      $("mv-audio-sts").play().catch(() => {});
+      showToast("Transformación ElevenLabs lista 🪄");
+    } catch (err) {
+      showToast(err.message, 4500);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🪄 Probar con ElevenLabs Voice Changer";
+    }
+  });
+
   $("voice-rate").addEventListener("input", () => {
     const val = parseInt($("voice-rate").value, 10);
     $("voice-rate-label").textContent = `${val >= 0 ? "+" : ""}${val}%`;
@@ -513,6 +737,42 @@ function bindSceneEvents() {
 
   $("btn-save-scene").addEventListener("click", () => saveCurrentScene(false));
 
+  async function uploadSceneVoiceBlob(blobOrFile, filename) {
+    if (!state.currentProject || !state.currentSceneId) return;
+    await saveCurrentScene(true);
+    const form = new FormData();
+    form.append("file", blobOrFile, filename || blobOrFile.name || "escena.webm");
+    showToast("Procesando tu voz cálida y sincronizando tiempos...", 3500);
+    const res = await api(
+      `/api/projects/${state.currentProject.id}/scenes/${state.currentSceneId}/voice-upload`,
+      { method: "POST", body: form }
+    );
+    state.currentProject = res.project;
+    renderSceneList();
+    renderActiveScene();
+    $("scene-audio-player").play().catch(() => {});
+    showToast(
+      `Tu voz lista (${res.voice_info.duration.toFixed(1)} s · sync ${res.voice_info.alignment_method}) 🎤`,
+      4000
+    );
+  }
+
+  $("btn-record-scene-voice").addEventListener("click", () => {
+    startStopMicRecording($("btn-record-scene-voice"), "🎤 Grabar mi voz", uploadSceneVoiceBlob);
+  });
+
+  $("upload-scene-voice-input").addEventListener("change", async (ev) => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    try {
+      await uploadSceneVoiceBlob(file, file.name);
+    } catch (err) {
+      showToast(err.message, 4500);
+    } finally {
+      ev.target.value = "";
+    }
+  });
+
   $("btn-gen-scene-voice").addEventListener("click", async () => {
     if (!state.currentProject || !state.currentSceneId) return;
     const btn = $("btn-gen-scene-voice");
@@ -532,7 +792,7 @@ function bindSceneEvents() {
       showToast(err.message, 4000);
     } finally {
       btn.disabled = false;
-      btn.textContent = "🔊 Generar / escuchar voz";
+      btn.textContent = "🤖 Voz IA";
     }
   });
 
@@ -633,6 +893,19 @@ async function init() {
 
     state.voice = voiceRes.voice;
     state.voiceCatalog = voiceRes.catalog;
+    state.myVoicePresets = voiceRes.my_voice_presets || {};
+    renderMyVoicePresets();
+    syncMyVoiceControls();
+    if (voiceRes.has_raw_sample && voiceRes.raw_sample_url) {
+      $("mv-audio-raw").src = voiceRes.raw_sample_url;
+      $("mv-audio-raw").style.display = "block";
+      $("mv-raw-empty").style.display = "none";
+    }
+    if (voiceRes.processed_sample_url) {
+      $("mv-audio-proc").src = voiceRes.processed_sample_url;
+      $("mv-audio-proc").style.display = "block";
+      $("mv-proc-empty").style.display = "none";
+    }
     renderVoices();
     syncVoiceControls();
     bindVoiceEvents();
