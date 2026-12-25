@@ -1,0 +1,695 @@
+{
+  "duration": 51.24,
+  "voice_id": "es-CL-CatalinaNeural",
+  "provider": "edge_tts",
+  "text": "Imagina un mundo sin símbolos, sin cuadernos y sin fórmulas. Mucho antes de escribir matemáticas, alguien necesitó saber si al caer la tarde regresaban todas sus ovejas. Así nacieron las primeras piedras y las primeras marcas: uno, dos, tres, cuatro, cinco. Con el tiempo, esas marcas se ordenaron en una fila infinita: los números naturales. Pero un día surgió una pregunta silenciosa: ¿cómo nombramos la ausencia, el instante exacto en que no queda nada? Entonces apareció el cero, como un faro en el centro. Y al cruzar ese cero hacia el otro lado, descubrimos un mundo espejo: temperaturas bajo cero, deudas, profundidades. Los números enteros acababan de abrirnos la puerta a toda la historia de las matemáticas.",
+  "words": [
+    {
+      "text": "Imagina",
+      "start": 0.102,
+      "end": 0.623
+    },
+    {
+      "text": "un",
+      "start": 0.662,
+      "end": 0.766
+    },
+    {
+      "text": "mundo",
+      "start": 0.818,
+      "end": 1.105
+    },
+    {
+      "text": "sin",
+      "start": 1.144,
+      "end": 1.339
+    },
+    {
+      "text": "símbolos",
+      "start": 1.352,
+      "end": 1.938
+    },
+    {
+      "text": "sin",
+      "start": 2.237,
+      "end": 2.485
+    },
+    {
+      "text": "cuadernos",
+      "start": 2.485,
+      "end": 3.032
+    },
+    {
+      "text": "y",
+      "start": 3.058,
+      "end": 3.084
+    },
+    {
+      "text": "sin",
+      "start": 3.123,
+      "end": 3.331
+    },
+    {
+      "text": "fórmulas",
+      "start": 3.331,
+      "end": 4.008
+    },
+    {
+      "text": "Mucho",
+      "start": 4.935,
+      "end": 5.286
+    },
+    {
+      "text": "antes",
+      "start": 5.3,
+      "end": 5.599
+    },
+    {
+      "text": "de",
+      "start": 5.638,
+      "end": 5.664
+    },
+    {
+      "text": "escribir",
+      "start": 5.664,
+      "end": 6.055
+    },
+    {
+      "text": "matemáticas",
+      "start": 6.081,
+      "end": 6.888
+    },
+    {
+      "text": "alguien",
+      "start": 7.214,
+      "end": 7.539
+    },
+    {
+      "text": "necesitó",
+      "start": 7.552,
+      "end": 8.099
+    },
+    {
+      "text": "saber",
+      "start": 8.138,
+      "end": 8.438
+    },
+    {
+      "text": "si",
+      "start": 8.464,
+      "end": 8.594
+    },
+    {
+      "text": "al",
+      "start": 8.607,
+      "end": 8.711
+    },
+    {
+      "text": "caer",
+      "start": 8.776,
+      "end": 9.076
+    },
+    {
+      "text": "la",
+      "start": 9.089,
+      "end": 9.18
+    },
+    {
+      "text": "tarde",
+      "start": 9.284,
+      "end": 9.544
+    },
+    {
+      "text": "regresaban",
+      "start": 9.583,
+      "end": 10.26
+    },
+    {
+      "text": "todas",
+      "start": 10.326,
+      "end": 10.573
+    },
+    {
+      "text": "sus",
+      "start": 10.573,
+      "end": 10.781
+    },
+    {
+      "text": "ovejas",
+      "start": 10.781,
+      "end": 11.341
+    },
+    {
+      "text": "Así",
+      "start": 12.279,
+      "end": 12.552
+    },
+    {
+      "text": "nacieron",
+      "start": 12.591,
+      "end": 12.995
+    },
+    {
+      "text": "las",
+      "start": 13.021,
+      "end": 13.151
+    },
+    {
+      "text": "primeras",
+      "start": 13.216,
+      "end": 13.62
+    },
+    {
+      "text": "piedras",
+      "start": 13.711,
+      "end": 14.089
+    },
+    {
+      "text": "y",
+      "start": 14.115,
+      "end": 14.154
+    },
+    {
+      "text": "las",
+      "start": 14.18,
+      "end": 14.336
+    },
+    {
+      "text": "primeras",
+      "start": 14.401,
+      "end": 14.792
+    },
+    {
+      "text": "marcas",
+      "start": 14.818,
+      "end": 15.312
+    },
+    {
+      "text": "uno",
+      "start": 15.508,
+      "end": 15.807
+    },
+    {
+      "text": "dos",
+      "start": 16.068,
+      "end": 16.393
+    },
+    {
+      "text": "tres",
+      "start": 16.641,
+      "end": 17.018
+    },
+    {
+      "text": "cuatro",
+      "start": 17.292,
+      "end": 17.669
+    },
+    {
+      "text": "cinco",
+      "start": 17.917,
+      "end": 18.372
+    },
+    {
+      "text": "Con",
+      "start": 19.284,
+      "end": 19.427
+    },
+    {
+      "text": "el",
+      "start": 19.44,
+      "end": 19.596
+    },
+    {
+      "text": "tiempo",
+      "start": 19.648,
+      "end": 20.013
+    },
+    {
+      "text": "esas",
+      "start": 20.326,
+      "end": 20.599
+    },
+    {
+      "text": "marcas",
+      "start": 20.638,
+      "end": 20.99
+    },
+    {
+      "text": "se",
+      "start": 20.99,
+      "end": 21.094
+    },
+    {
+      "text": "ordenaron",
+      "start": 21.107,
+      "end": 21.589
+    },
+    {
+      "text": "en",
+      "start": 21.602,
+      "end": 21.693
+    },
+    {
+      "text": "una",
+      "start": 21.732,
+      "end": 21.927
+    },
+    {
+      "text": "fila",
+      "start": 21.953,
+      "end": 22.188
+    },
+    {
+      "text": "infinita",
+      "start": 22.253,
+      "end": 22.826
+    },
+    {
+      "text": "los",
+      "start": 23.112,
+      "end": 23.32
+    },
+    {
+      "text": "números",
+      "start": 23.346,
+      "end": 23.789
+    },
+    {
+      "text": "naturales",
+      "start": 23.802,
+      "end": 24.557
+    },
+    {
+      "text": "Pero",
+      "start": 25.495,
+      "end": 25.677
+    },
+    {
+      "text": "un",
+      "start": 25.69,
+      "end": 25.794
+    },
+    {
+      "text": "día",
+      "start": 25.846,
+      "end": 26.029
+    },
+    {
+      "text": "surgió",
+      "start": 26.055,
+      "end": 26.445
+    },
+    {
+      "text": "una",
+      "start": 26.471,
+      "end": 26.628
+    },
+    {
+      "text": "pregunta",
+      "start": 26.706,
+      "end": 27.109
+    },
+    {
+      "text": "silenciosa",
+      "start": 27.122,
+      "end": 27.813
+    },
+    {
+      "text": "cómo",
+      "start": 28.086,
+      "end": 28.281
+    },
+    {
+      "text": "nombramos",
+      "start": 28.32,
+      "end": 28.815
+    },
+    {
+      "text": "la",
+      "start": 28.841,
+      "end": 28.893
+    },
+    {
+      "text": "ausencia",
+      "start": 28.893,
+      "end": 29.466
+    },
+    {
+      "text": "el",
+      "start": 29.753,
+      "end": 29.883
+    },
+    {
+      "text": "instante",
+      "start": 29.909,
+      "end": 30.378
+    },
+    {
+      "text": "exacto",
+      "start": 30.391,
+      "end": 30.859
+    },
+    {
+      "text": "en",
+      "start": 30.872,
+      "end": 31.029
+    },
+    {
+      "text": "que",
+      "start": 31.029,
+      "end": 31.12
+    },
+    {
+      "text": "no",
+      "start": 31.146,
+      "end": 31.276
+    },
+    {
+      "text": "queda",
+      "start": 31.354,
+      "end": 31.576
+    },
+    {
+      "text": "nada",
+      "start": 31.602,
+      "end": 31.953
+    },
+    {
+      "text": "Entonces",
+      "start": 32.878,
+      "end": 33.411
+    },
+    {
+      "text": "apareció",
+      "start": 33.411,
+      "end": 33.841
+    },
+    {
+      "text": "el",
+      "start": 33.867,
+      "end": 33.958
+    },
+    {
+      "text": "cero",
+      "start": 33.984,
+      "end": 34.297
+    },
+    {
+      "text": "como",
+      "start": 34.609,
+      "end": 34.831
+    },
+    {
+      "text": "un",
+      "start": 34.844,
+      "end": 35.0
+    },
+    {
+      "text": "faro",
+      "start": 35.013,
+      "end": 35.299
+    },
+    {
+      "text": "en",
+      "start": 35.326,
+      "end": 35.404
+    },
+    {
+      "text": "el",
+      "start": 35.43,
+      "end": 35.56
+    },
+    {
+      "text": "centro",
+      "start": 35.586,
+      "end": 35.977
+    },
+    {
+      "text": "Y",
+      "start": 36.901,
+      "end": 36.992
+    },
+    {
+      "text": "al",
+      "start": 37.005,
+      "end": 37.135
+    },
+    {
+      "text": "cruzar",
+      "start": 37.188,
+      "end": 37.526
+    },
+    {
+      "text": "ese",
+      "start": 37.539,
+      "end": 37.734
+    },
+    {
+      "text": "cero",
+      "start": 37.773,
+      "end": 38.047
+    },
+    {
+      "text": "hacia",
+      "start": 38.047,
+      "end": 38.294
+    },
+    {
+      "text": "el",
+      "start": 38.372,
+      "end": 38.438
+    },
+    {
+      "text": "otro",
+      "start": 38.451,
+      "end": 38.698
+    },
+    {
+      "text": "lado",
+      "start": 38.724,
+      "end": 39.023
+    },
+    {
+      "text": "descubrimos",
+      "start": 39.362,
+      "end": 40.013
+    },
+    {
+      "text": "un",
+      "start": 40.039,
+      "end": 40.13
+    },
+    {
+      "text": "mundo",
+      "start": 40.182,
+      "end": 40.417
+    },
+    {
+      "text": "espejo",
+      "start": 40.43,
+      "end": 40.951
+    },
+    {
+      "text": "temperaturas",
+      "start": 41.237,
+      "end": 41.94
+    },
+    {
+      "text": "bajo",
+      "start": 41.966,
+      "end": 42.214
+    },
+    {
+      "text": "cero",
+      "start": 42.266,
+      "end": 42.591
+    },
+    {
+      "text": "deudas",
+      "start": 42.891,
+      "end": 43.346
+    },
+    {
+      "text": "profundidades",
+      "start": 43.607,
+      "end": 44.505
+    },
+    {
+      "text": "Los",
+      "start": 45.443,
+      "end": 45.664
+    },
+    {
+      "text": "números",
+      "start": 45.703,
+      "end": 46.133
+    },
+    {
+      "text": "enteros",
+      "start": 46.133,
+      "end": 46.549
+    },
+    {
+      "text": "acababan",
+      "start": 46.55,
+      "end": 47.031
+    },
+    {
+      "text": "de",
+      "start": 47.083,
+      "end": 47.109
+    },
+    {
+      "text": "abrirnos",
+      "start": 47.109,
+      "end": 47.604
+    },
+    {
+      "text": "la",
+      "start": 47.63,
+      "end": 47.708
+    },
+    {
+      "text": "puerta",
+      "start": 47.8,
+      "end": 48.099
+    },
+    {
+      "text": "a",
+      "start": 48.151,
+      "end": 48.19
+    },
+    {
+      "text": "toda",
+      "start": 48.307,
+      "end": 48.529
+    },
+    {
+      "text": "la",
+      "start": 48.542,
+      "end": 48.607
+    },
+    {
+      "text": "historia",
+      "start": 48.672,
+      "end": 49.102
+    },
+    {
+      "text": "de",
+      "start": 49.128,
+      "end": 49.206
+    },
+    {
+      "text": "las",
+      "start": 49.245,
+      "end": 49.401
+    },
+    {
+      "text": "matemáticas",
+      "start": 49.427,
+      "end": 50.286
+    }
+  ],
+  "chunks": [
+    {
+      "start": 0.102,
+      "end": 3.032,
+      "text": "Imagina un mundo sin símbolos sin cuadernos"
+    },
+    {
+      "start": 3.058,
+      "end": 4.008,
+      "text": "y sin fórmulas"
+    },
+    {
+      "start": 4.935,
+      "end": 7.539,
+      "text": "Mucho antes de escribir matemáticas alguien"
+    },
+    {
+      "start": 7.552,
+      "end": 9.544,
+      "text": "necesitó saber si al caer la tarde"
+    },
+    {
+      "start": 9.583,
+      "end": 11.341,
+      "text": "regresaban todas sus ovejas"
+    },
+    {
+      "start": 12.279,
+      "end": 14.336,
+      "text": "Así nacieron las primeras piedras y las"
+    },
+    {
+      "start": 14.401,
+      "end": 18.372,
+      "text": "primeras marcas uno dos tres cuatro cinco"
+    },
+    {
+      "start": 19.284,
+      "end": 21.693,
+      "text": "Con el tiempo esas marcas se ordenaron en"
+    },
+    {
+      "start": 21.732,
+      "end": 24.557,
+      "text": "una fila infinita los números naturales"
+    },
+    {
+      "start": 25.495,
+      "end": 27.813,
+      "text": "Pero un día surgió una pregunta silenciosa"
+    },
+    {
+      "start": 28.086,
+      "end": 30.378,
+      "text": "cómo nombramos la ausencia el instante"
+    },
+    {
+      "start": 30.391,
+      "end": 31.953,
+      "text": "exacto en que no queda nada"
+    },
+    {
+      "start": 32.878,
+      "end": 35.404,
+      "text": "Entonces apareció el cero como un faro en"
+    },
+    {
+      "start": 35.43,
+      "end": 35.977,
+      "text": "el centro"
+    },
+    {
+      "start": 36.901,
+      "end": 38.698,
+      "text": "Y al cruzar ese cero hacia el otro"
+    },
+    {
+      "start": 38.724,
+      "end": 40.951,
+      "text": "lado descubrimos un mundo espejo"
+    },
+    {
+      "start": 41.237,
+      "end": 44.505,
+      "text": "temperaturas bajo cero deudas profundidades"
+    },
+    {
+      "start": 45.443,
+      "end": 47.708,
+      "text": "Los números enteros acababan de abrirnos la"
+    },
+    {
+      "start": 47.8,
+      "end": 49.401,
+      "text": "puerta a toda la historia de las"
+    },
+    {
+      "start": 49.427,
+      "end": 50.286,
+      "text": "matemáticas"
+    }
+  ]
+}

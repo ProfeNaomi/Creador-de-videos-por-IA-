@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio de Videos · Matemática en Historia</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" id="topbar-badge">M·H</div>
+      <div>
+        <h1 id="topbar-title">Matemática en Historia</h1>
+        <p class="subtitle">Mesa de trabajo colaborativa · Manim + Voz Natural + Antigravity</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="scenes">🎬 Guion y Escenas</button>
+      <button class="tab" data-tab="theme">🎨 Estética (Tu Sello)</button>
+      <button class="tab" data-tab="voice">🎙️ Estudio de Voz</button>
+    </nav>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== TAB 1: GUION Y ESCENAS ==================== -->
+    <section id="tab-scenes" class="tab-panel active">
+      <div class="project-bar">
+        <div class="project-bar-left">
+          <label for="project-select">Video:</label>
+          <select id="project-select"></select>
+          <button class="btn btn-secondary" id="btn-new-project">+ Nuevo video</button>
+          <label class="btn btn-ghost file-btn">
+            📄 Importar .docx / .md / .txt
+            <input type="file" id="import-doc-input" accept=".docx,.md,.txt" hidden />
+          </label>
+        </div>
+        <div class="project-bar-right">
+          <span class="meta-pill" id="project-stats">0 escenas · 0:00</span>
+          <button class="btn btn-primary" id="btn-assemble">🎞️ Ensamblar video completo</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Lista de escenas -->
+        <aside class="scene-sidebar card">
+          <div class="sidebar-header">
+            <h2>Escenas del video</h2>
+            <p class="hint">Un video largo es la suma de escenas pequeñas y ordenadas.</p>
+          </div>
+
+          <div class="scene-list" id="scene-list"></div>
+
+          <div class="sidebar-actions">
+            <button class="btn btn-primary full-width" id="btn-add-scene">+ Nueva escena</button>
+            <div class="quick-add-row">
+              <button class="btn btn-ghost small" data-add-type="intro">+ Intro</button>
+              <button class="btn btn-ghost small" data-add-type="capitulo">+ Capítulo</button>
+              <button class="btn btn-ghost small" data-add-type="outro">+ Outro</button>
+            </div>
+          </div>
+
+          <!-- Video ensamblado final -->
+          <div class="final-video-box" id="final-video-box" style="display: none;">
+            <div class="final-video-header">
+              <span>✨ Video completo ensamblado</span>
+              <button class="btn btn-ghost small" id="btn-open-final-modal">Ver completo</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Editor de la escena activa -->
+        <section class="scene-editor card" id="scene-editor">
+          <div class="empty-state" id="scene-empty" style="display: none;">
+            <p>Selecciona o crea una escena a la izquierda para empezar a escribir.</p>
+          </div>
+
+          <div id="scene-form">
+            <div class="editor-top-row">
+              <div class="field grow">
+                <label for="scene-title">Título de la escena</label>
+                <input type="text" id="scene-title" placeholder="Ej: El nacimiento de los números" />
+              </div>
+              <div class="field">
+                <label for="scene-type">Bloque</label>
+                <select id="scene-type">
+                  <option value="escena">Escena</option>
+                  <option value="capitulo">Portada de capítulo</option>
+                  <option value="intro">Sello de inicio (Intro)</option>
+                  <option value="outro">Cierre / Gracias (Outro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="scene-breadcrumb">Etiqueta superior</label>
+                <input type="text" id="scene-breadcrumb" placeholder="1 · EL ORIGEN" />
+              </div>
+              <div class="field">
+                <label for="scene-status">Estado</label>
+                <select id="scene-status">
+                  <option value="borrador">Borrador</option>
+                  <option value="listo_para_producir">Lista para producir</option>
+                  <option value="renderizada">Renderizada</option>
+                  <option value="aprobada">Aprobada ✓</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="editor-columns">
+              <!-- Columna izquierda: Guion + Dirección visual -->
+              <div class="editor-writing">
+                <div class="field">
+                  <div class="field-header">
+                    <label for="scene-script">1. Guion (lo que se va a decir)</label>
+                    <span class="counter" id="script-counter">0 palabras · ~0 s</span>
+                  </div>
+                  <textarea id="scene-script" rows="7" placeholder="Escribe aquí exactamente lo que quieres narrar, como si contaras una historia..."></textarea>
+                </div>
+
+                <div class="field">
+                  <div class="field-header">
+                    <label for="scene-visual">2. Qué aparece en pantalla y cómo (Dirección visual)</label>
+                    <span class="hint-inline">Describe el orden: qué entra primero, qué sigue y cómo se transforma</span>
+                  </div>
+                  <textarea id="scene-visual" rows="7" placeholder="Ejemplo:
+1. Aparece el título del capítulo sobre fondo morado con estrellas suaves.
+2. Cuando diga 'contar', aparecen 5 piedras luminosas una por una.
+3. Las piedras se transforman en una recta numérica con el 0 en el centro y flechas hacia ambos lados."></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="scene-notes">3. Notas de corrección / indicaciones para Antigravity</label>
+                  <textarea id="scene-notes" rows="3" placeholder="Ej: Pulir la primera frase para que suene más fluida, o hacer más lenta la aparición de la fórmula..."></textarea>
+                </div>
+
+                <div class="editor-footer-actions">
+                  <button class="btn btn-primary" id="btn-save-scene">💾 Guardar cambios</button>
+                  <button class="btn btn-secondary" id="btn-gen-scene-voice">🔊 Generar / escuchar voz</button>
+                  <button class="btn btn-ghost" id="btn-rerender-scene" style="display: none;">✨ Re-renderizar con estética/voz actual</button>
+                  <button class="btn btn-danger-ghost" id="btn-delete-scene">Eliminar</button>
+                </div>
+              </div>
+
+              <!-- Columna derecha: Vista previa de audio y video -->
+              <div class="editor-preview">
+                <div class="preview-block">
+                  <h3>Vista previa de la escena</h3>
+                  <div class="video-frame" id="scene-video-container">
+                    <div class="video-placeholder" id="scene-video-placeholder">
+                      <div class="placeholder-icon">🎬</div>
+                      <p><strong>Aún no renderizada</strong></p>
+                      <p class="hint">Escribe tu guion y lo que quieres en pantalla, guarda la escena y dime en Antigravity: <em>«Produce esta escena»</em> para animarla en Manim.</p>
+                    </div>
+                    <video id="scene-video-player" controls style="display: none;"></video>
+                  </div>
+                </div>
+
+                <div class="preview-block">
+                  <div class="field-header">
+                    <h3>Audio de narración</h3>
+                    <span class="hint-inline" id="scene-audio-duration">Sin generar</span>
+                  </div>
+                  <audio id="scene-audio-player" controls style="width: 100%; display: none;"></audio>
+                  <p class="hint" id="scene-audio-empty">Pulsa «Generar / escuchar voz» para oír cómo suena este texto con tu voz activa.</p>
+                </div>
+
+                <div class="preview-block tips-card">
+                  <h4>💡 Cómo trabajamos esta escena</h4>
+                  <ul>
+                    <li>Tú escribes el guion y describes qué aparece paso a paso.</li>
+                    <li>Si quieres que pulamos la redacción, anótalo en <strong>Notas</strong>.</li>
+                    <li>Yo leo este archivo directamente, animo en <strong>Manim</strong> usando tu estética morada y lo dejo aquí listo para que lo revises.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ESTÉTICA ==================== -->
+    <section id="tab-theme" class="tab-panel">
+      <div class="theme-layout">
+        <div class="theme-controls card">
+          <h2>Tu Sello Visual Predeterminado</h2>
+          <p class="hint">Todo lo que guardes aquí se aplicará automáticamente a las escenas de Manim y a los subtítulos.</p>
+
+          <div class="section-label">Propuestas base (haz clic para probar)</div>
+          <div class="preset-grid" id="preset-grid"></div>
+
+          <div class="section-label">Paleta de colores</div>
+          <div class="color-grid">
+            <label class="color-item"><span>Fondo (centro)</span><input type="color" id="col-bg_center" /></label>
+            <label class="color-item"><span>Fondo (borde)</span><input type="color" id="col-bg_edge" /></label>
+            <label class="color-item"><span>Acento principal</span><input type="color" id="col-primary" /></label>
+            <label class="color-item"><span>Acento secundario</span><input type="color" id="col-secondary" /></label>
+            <label class="color-item"><span>Texto principal</span><input type="color" id="col-text" /></label>
+            <label class="color-item"><span>Énfasis / dato</span><input type="color" id="col-highlight" /></label>
+            <label class="color-item"><span>Alerta / negación</span><input type="color" id="col-alert" /></label>
+            <label class="color-item"><span>Fondo de tarjetas</span><input type="color" id="col-card_bg" /></label>
+          </div>
+
+          <div class="section-label">Fondo, identidad y subtítulos</div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="theme-bg-style">Textura de fondo</label>
+              <select id="theme-bg-style">
+                <option value="radial_stars">Degradado con estrellas suaves</option>
+                <option value="radial_grid">Degradado con cuadrícula matemática sutil</option>
+                <option value="radial">Degradado limpio minimalista</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="theme-channel-name">Nombre de tu canal / serie</label>
+              <input type="text" id="theme-channel-name" />
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="field">
+              <label for="theme-watermark">Iniciales / sello</label>
+              <input type="text" id="theme-watermark" maxlength="6" />
+            </div>
+            <label class="checkbox-field"><input type="checkbox" id="theme-show-watermark" /> Mostrar marca de agua</label>
+            <label class="checkbox-field"><input type="checkbox" id="theme-subs-enabled" /> Quemar subtítulos</label>
+          </div>
+
+          <div class="theme-save-bar">
+            <button class="btn btn-primary" id="btn-save-theme">💾 Guardar como estética predeterminada</button>
+          </div>
+        </div>
+
+        <!-- Vista previa 16:9 en vivo -->
+        <div class="theme-preview-panel card">
+          <h2>Vista previa en vivo (16:9)</h2>
+          <p class="hint">Así se verán tus escenas con el fondo, colores, fórmulas y subtítulos actuales.</p>
+
+          <div class="live-canvas" id="live-canvas">
+            <div class="canvas-texture" id="canvas-texture"></div>
+            <div class="canvas-breadcrumb" id="canvas-breadcrumb">1 · EL ORIGEN DE LOS NÚMEROS</div>
+            <div class="canvas-body">
+              <div class="canvas-pill" id="canvas-pill">IDEA CLAVE · CONTAR COMO HISTORIA</div>
+              <div class="canvas-title" id="canvas-title">Cuando los números cobraron vida</div>
+              <div class="canvas-underline" id="canvas-underline"></div>
+              <div class="canvas-card" id="canvas-card">
+                <div class="canvas-card-title" id="canvas-card-title">De la intuición al símbolo</div>
+                <div class="canvas-equation" id="canvas-equation">⋯ , −2 , −1 , 0 , +1 , +2 , ⋯</div>
+              </div>
+            </div>
+            <div class="canvas-subtitle" id="canvas-subtitle">Antes de existir los símbolos, ya existía la necesidad de contar.</div>
+            <div class="canvas-watermark" id="canvas-watermark">M·H</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ESTUDIO DE VOZ ==================== -->
+    <section id="tab-voice" class="tab-panel">
+      <div class="voice-layout">
+        <div class="card">
+          <h2>Voces naturales en español</h2>
+          <p class="hint">Haz clic en una voz, prueba cómo narra tu texto matemático y guárdala como predeterminada.</p>
+
+          <div class="voice-grid" id="voice-grid"></div>
+        </div>
+
+        <div class="card voice-tester">
+          <h2>Probador de narración</h2>
+          <div class="field">
+            <label for="voice-test-text">Texto de prueba</label>
+            <textarea id="voice-test-text" rows="5">Imagina un mundo sin símbolos, sin relojes y sin números. Sin embargo, cada vez que alguien miraba el cielo o contaba las ovejas al atardecer, las matemáticas ya estaban respirando en silencio.</textarea>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="voice-rate">Velocidad narrativa: <strong id="voice-rate-label">-4%</strong></label>
+              <input type="range" id="voice-rate" min="-20" max="15" step="1" value="-4" />
+            </div>
+            <div class="field">
+              <label for="voice-pitch">Tono de voz: <strong id="voice-pitch-label">+0Hz</strong></label>
+              <input type="range" id="voice-pitch" min="-8" max="8" step="1" value="0" />
+            </div>
+          </div>
+
+          <div class="voice-actions">
+            <button class="btn btn-secondary" id="btn-test-voice">▶️ Escuchar prueba</button>
+            <button class="btn btn-primary" id="btn-save-voice">💾 Guardar como voz predeterminada</button>
+          </div>
+
+          <div class="voice-player-wrap" id="voice-player-wrap" style="display: none;">
+            <audio id="voice-preview-audio" controls style="width: 100%;"></audio>
+          </div>
+
+          <details class="advanced-voice">
+            <summary>Opción avanzada: conectar ElevenLabs (ultra-realismo)</summary>
+            <p class="hint">Las voces incluidas arriba son gratuitas e inmediatas. Si más adelante deseas usar ElevenLabs, coloca aquí tu clave y Voice ID:</p>
+            <div class="field">
+              <label for="voice-provider">Proveedor activo</label>
+              <select id="voice-provider">
+                <option value="edge_tts">Voces Neuronales Incluidas (Gratis)</option>
+                <option value="elevenlabs">ElevenLabs API</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="el-api-key">ElevenLabs API Key</label>
+              <input type="password" id="el-api-key" placeholder="sk_..." />
+            </div>
+            <div class="field">
+              <label for="el-voice-id">ElevenLabs Voice ID</label>
+              <input type="text" id="el-voice-id" placeholder="Ej: 21m00Tcm4TlvDq8ikWAM" />
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Video Completo -->
+  <div class="modal-backdrop" id="final-modal" style="display: none;">
+    <div class="modal card">
+      <div class="modal-header">
+        <h2>🎞️ Video Final Ensamblado</h2>
+        <button class="btn btn-ghost small" id="btn-close-final-modal">Cerrar ✕</button>
+      </div>
+      <video id="final-video-player" controls style="width: 100%; border-radius: 10px; background: #000;"></video>
+      <div class="field" style="margin-top: 14px;">
+        <label>Capítulos listos para YouTube</label>
+        <textarea id="final-chapters-text" rows="4" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notificaciones -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

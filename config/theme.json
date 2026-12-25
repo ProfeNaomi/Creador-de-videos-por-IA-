@@ -1,0 +1,35 @@
+{
+  "preset_id": "amatista_nocturno",
+  "preset_name": "Amatista Nocturno",
+  "description": "Morado profundo elegante con acentos dorados y lavanda luminoso.",
+  "colors": {
+    "bg_center": "#21113b",
+    "bg_edge": "#0c0618",
+    "primary": "#f4c95d",
+    "secondary": "#b794f4",
+    "text": "#f8f5ff",
+    "muted": "#b8accf",
+    "highlight": "#5eead4",
+    "alert": "#fb7185",
+    "card_bg": "#1a0f2e",
+    "card_border": "#6d4aa3"
+  },
+  "background_style": "radial_stars",
+  "typography": {
+    "title_font": "Segoe UI",
+    "body_font": "Segoe UI"
+  },
+  "branding": {
+    "channel_name": "Matemática en Historia",
+    "watermark_text": "M·H",
+    "show_watermark": true,
+    "show_breadcrumb": true
+  },
+  "subtitles": {
+    "enabled": true,
+    "font_size": 46,
+    "color": "#ffffff",
+    "outline_color": "#0c0618",
+    "margin_bottom": 42
+  }
+}

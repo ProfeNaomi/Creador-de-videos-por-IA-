@@ -1,0 +1,19 @@
+{
+  "id": "01_piloto_45s",
+  "title": "Piloto 45s · El primer latido de los números",
+  "description": "Primera escena piloto de ~45 segundos para probar estética morada, voz natural, animaciones en Manim y subtítulos sincronizados.",
+  "created_at": "2026-12-25T14:40:00",
+  "updated_at": "2026-12-25T14:43:48",
+  "scenes": [
+    {
+      "id": "s01_origen_numeros",
+      "type": "escena",
+      "title": "El primer latido de los números",
+      "breadcrumb": "1 · EL ORIGEN",
+      "script": "Imagina un mundo sin símbolos, sin cuadernos y sin fórmulas. Mucho antes de escribir matemáticas, alguien necesitó saber si al caer la tarde regresaban todas sus ovejas. Así nacieron las primeras piedras y las primeras marcas: uno, dos, tres, cuatro, cinco. Con el tiempo, esas marcas se ordenaron en una fila infinita: los números naturales. Pero un día surgió una pregunta silenciosa: ¿cómo nombramos la ausencia, el instante exacto en que no queda nada? Entonces apareció el cero, como un faro en el centro. Y al cruzar ese cero hacia el otro lado, descubrimos un mundo espejo: temperaturas bajo cero, deudas, profundidades. Los números enteros acababan de abrirnos la puerta a toda la historia de las matemáticas.",
+      "visual_direction": "1. Comienza con una portada limpia: 'CAPÍTULO 1' y el título dorado 'El primer latido de los números' con línea animada sobre el fondo morado con estrellas suaves.\n2. Al hablar de 'piedras' y 'uno, dos, tres, cuatro, cinco', aparecen cinco puntos luminosos uno por uno con su conteo debajo.\n3. Al mencionar 'fila infinita' y 'números naturales', las piedras se transforman en una recta numérica con los naturales (1 al 5) y una cápsula con el símbolo N.\n4. Al hablar del 'cero' como un faro, la recta se amplía y el 0 se enciende en dorado con un halo suave en el centro.\n5. Al mencionar el 'mundo espejo' y 'bajo cero', la recta se extiende hacia los negativos (-5 a -1) con arcos simétricos que conectan cada número con su opuesto, y arriba aparece la tarjeta de los números enteros Z.",
+      "notes": "Escena piloto de prueba (~45 s). Puedes editar el texto, cambiar colores en Estética o probar otra voz en Estudio de Voz y re-renderizarla.",
+      "status": "renderizada"
+    }
+  ]
+}
